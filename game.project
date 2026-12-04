@@ -1,0 +1,5 @@
+[project]
+title = Foldable Orientation
+
+[library]
+include_dirs = foldable_orientation

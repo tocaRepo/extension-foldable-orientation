@@ -1,0 +1,6 @@
+# The native extension looks up these Java entry points by name.
+-keep,allowoptimization class com.tocarepo.foldableorientation.FoldableOrientation {
+    public static com.tocarepo.foldableorientation.FoldableOrientation attach(android.app.Activity);
+    public void refresh();
+    public void detach();
+}
