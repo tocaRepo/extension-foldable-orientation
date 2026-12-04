@@ -8,6 +8,20 @@ Keep your game's usual orientation on Android phones and let Android choose the 
 2. With the stock Defold Android manifest, leave **Display → Dynamic Orientation** off for a portrait game. Projects with a custom manifest should set the game's original orientation there.
 3. Fetch libraries and rebuild the Android app.
 
+## Minimal example
+
+For a portrait game using Defold's stock Android manifest, add these settings to your existing `game.project` sections. If the project already has dependencies, use the next dependency index.
+
+```ini
+[project]
+dependencies#0 = https://github.com/tocaRepo/extension-foldable-orientation/archive/refs/tags/v1.zip
+
+[display]
+dynamic_orientation = 0
+```
+
+Run **Project → Fetch Libraries** and rebuild for Android. The extension starts automatically when the app launches.
+
 ## How it works
 
 On Android 11 or later, the extension checks whether the device advertises a hinge-angle sensor. On qualifying devices it allows Android's `fullUser` orientation policy when the active display's shorter side is at least 600 dp. It checks the display size independently of the current game viewport, so portrait letterboxing does not affect the size check. The extension restores the game's original orientation request after returning to a compact display.
