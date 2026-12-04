@@ -5,19 +5,16 @@ Keep your game's usual orientation on Android phones and let Android choose the 
 ## Install
 
 1. Add `https://github.com/tocaRepo/extension-foldable-orientation/archive/refs/tags/v1.zip` to **Project → Dependencies** in `game.project`.
-2. With the stock Defold Android manifest, leave **Display → Dynamic Orientation** off for a portrait game. Projects with a custom manifest should set the game's original orientation there.
+2. For a portrait game using Defold's stock Android manifest, omit `dynamic_orientation` from `game.project`. Projects with a custom manifest should set the game's original orientation there.
 3. Fetch libraries and rebuild the Android app.
 
 ## Minimal example
 
-For a portrait game using Defold's stock Android manifest, add these settings to your existing `game.project` sections. If the project already has dependencies, use the next dependency index.
+Add the dependency to the existing `[project]` section in `game.project`. If the project already has dependencies, use the next dependency index.
 
 ```ini
 [project]
 dependencies#0 = https://github.com/tocaRepo/extension-foldable-orientation/archive/refs/tags/v1.zip
-
-[display]
-dynamic_orientation = 0
 ```
 
 Run **Project → Fetch Libraries** and rebuild for Android. The extension starts automatically when the app launches.
