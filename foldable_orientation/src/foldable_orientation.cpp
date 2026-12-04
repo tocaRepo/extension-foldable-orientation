@@ -34,7 +34,6 @@ static void AttachController(JNIEnv* env, jobject activity, jclass controller_cl
         return;
 
     jobject controller = env->CallStaticObjectMethod(controller_class, attach, activity);
-    // A null controller means that this device does not advertise a hinge sensor.
     if (CheckJavaCall(env) && controller)
     {
         g_controller = env->NewGlobalRef(controller);
@@ -43,7 +42,7 @@ static void AttachController(JNIEnv* env, jobject activity, jclass controller_cl
     }
 }
 
-static dmExtension::Result Initialize(dmExtension::Params*)
+static dmExtension::Result AppInitialize(dmExtension::AppParams*)
 {
     dmAndroid::ThreadAttacher thread;
     JNIEnv* env = thread.GetEnv();
@@ -75,7 +74,7 @@ static void OnEvent(dmExtension::Params*, const dmExtension::Event* event)
     }
 }
 
-static dmExtension::Result Finalize(dmExtension::Params*)
+static dmExtension::Result AppFinalize(dmExtension::AppParams*)
 {
     if (!g_controller)
         return dmExtension::RESULT_OK;
@@ -92,7 +91,7 @@ static dmExtension::Result Finalize(dmExtension::Params*)
     return dmExtension::RESULT_OK;
 }
 
-DM_DECLARE_EXTENSION(FoldableOrientation, "FoldableOrientation", 0, 0, Initialize, 0, OnEvent, Finalize)
+DM_DECLARE_EXTENSION(FoldableOrientation, "FoldableOrientation", AppInitialize, AppFinalize, 0, 0, OnEvent, 0)
 
 #else
 DM_DECLARE_EXTENSION(FoldableOrientation, "FoldableOrientation", 0, 0, 0, 0, 0, 0)
